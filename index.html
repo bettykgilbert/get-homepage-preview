@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Global Energy Transition — Homepage Design Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#012250; --navy-dark:#0B1B33; --green:#8BC244; --green-text:#3F6B14; --green-light:#B9E07F;
+  --ink:#1F2A3C; --body:#4A5568; --muted:#55627A; --line:#E3E8EF; --mint:#F4F8EF; --mist:#F7F9FC;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#fff;font-size:17px;line-height:1.6}
+h1,h2,h3{font-family:Raleway,sans-serif;font-weight:800;color:var(--navy);margin:0}
+p{margin:0}
+a{color:var(--green-text)} a:hover{color:var(--navy)}
+img{max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.section{padding:clamp(56px,7vw,96px) 0}
+.eyebrow{margin:0 0 10px;color:var(--green-text);font-weight:700;font-size:14px;letter-spacing:1.2px;text-transform:uppercase}
+.on-dark .eyebrow{color:var(--green-light)}
+.h2{font-size:clamp(28px,3.4vw,40px);line-height:1.15}
+.lead{color:var(--muted);max-width:640px}
+.row{display:flex;flex-wrap:wrap}
+.grid{display:grid;gap:20px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:700;text-decoration:none;font-size:16px}
+.btn-lg{min-height:52px;padding:0 28px}
+.btn-green{background:var(--green);color:var(--navy)} .btn-green:hover{background:#9DD159;color:var(--navy)}
+.btn-navy{background:var(--navy);color:#fff} .btn-navy:hover{background:#0A3470;color:#fff}
+.btn-ghost-light{border:2px solid #fff;color:#fff} .btn-ghost-light:hover{background:rgba(255,255,255,.1);color:#fff}
+.btn-ghost-navy{border:2px solid var(--navy);color:var(--navy)} .btn-ghost-navy:hover{background:var(--navy);color:#fff}
+
+/* Preview label */
+.preview{background:#FFF4D6;color:#5A4300;text-align:center;font-size:14px;font-weight:600;padding:8px 16px}
+
+/* Announcement */
+.announce{background:var(--green);color:var(--navy)}
+.announce .wrap{padding-top:10px;padding-bottom:10px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:center;font-size:15px;font-weight:600;text-align:center}
+.announce a{color:var(--navy);font-weight:700}
+
+/* Header */
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.head{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:14px;padding-bottom:14px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo-badge{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:12px;background:var(--navy);color:#fff;font-family:Raleway,sans-serif;font-weight:800;font-size:18px}
+.logo-text{display:flex;flex-direction:column;line-height:1.15;font-family:Raleway,sans-serif}
+.logo-text b{font-weight:800;font-size:17px;color:var(--navy)}
+.logo-text span{font-weight:600;font-size:15px;color:var(--green-text)}
+.nav{display:flex;align-items:center;gap:28px;font-weight:600;font-size:15px}
+.nav a,.mobile-nav a{color:var(--navy);text-decoration:none}
+.nav a:hover,.mobile-nav a:hover{color:var(--green-text)}
+.head-actions{display:flex;align-items:center;gap:10px}
+.head-actions .btn{min-height:44px;padding:0 20px;font-size:15px;font-weight:600}
+.login{font-weight:600;font-size:15px;padding:10px 6px;color:var(--navy);text-decoration:none}
+.menu-btn{display:none;align-items:center;justify-content:center;width:44px;height:44px;border-radius:10px;border:1px solid #D5DCE6;background:#fff;color:var(--navy);cursor:pointer}
+.mobile-nav{display:none;border-top:1px solid var(--line);padding:8px 24px 20px;flex-direction:column}
+.mobile-nav.open{display:flex}
+.mobile-nav a{padding:12px 0;border-bottom:1px solid #EEF1F5;font-weight:600}
+.mobile-nav a:last-child{border-bottom:0}
+@media (max-width:960px){.nav,.login{display:none}.menu-btn{display:inline-flex}}
+
+/* Hero */
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.hero-rings{position:absolute;right:-120px;top:-80px;width:640px;height:640px;opacity:.35}
+.hero-inner{position:relative;padding-top:clamp(56px,8vw,104px);padding-bottom:clamp(56px,8vw,104px);gap:48px;align-items:center}
+.hero-copy{flex:1 1 520px;min-width:0}
+.pill{display:inline-block;margin:0 0 16px;padding:6px 14px;border-radius:999px;background:rgba(139,194,68,.16);color:var(--green-light);font-size:14px;font-weight:600}
+.hero h1{color:#fff;font-size:clamp(36px,5.4vw,60px);line-height:1.08;letter-spacing:-.5px;margin-bottom:20px}
+.hero-sub{font-size:clamp(17px,1.6vw,20px);color:#D5DEEB;max-width:580px;margin-bottom:32px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.hero-side{flex:1 1 340px;min-width:0;max-width:460px;display:flex;flex-direction:column;gap:20px}
+.quote{margin:0;background:#fff;color:var(--ink);border-radius:20px;padding:32px;box-shadow:0 24px 48px rgba(0,0,0,.25)}
+.quote blockquote{margin:12px 0 20px;font-family:Raleway,sans-serif;font-weight:600;font-size:19px;line-height:1.5;color:var(--navy)}
+.quote figcaption{font-size:15px}
+.quote figcaption span{color:var(--muted)}
+
+/* Slider */
+.slider{border-radius:20px;overflow:hidden;background:var(--navy-dark);box-shadow:0 24px 48px rgba(0,0,0,.25)}
+.slide{display:none;text-decoration:none;color:#fff}
+.slide.active{display:block}
+.slide-img{height:250px;background:#fff;display:flex;align-items:center;justify-content:center}
+.slide-img img{display:block;width:100%;height:250px;object-fit:contain}
+.slide-img.dark{background:#1A2238}
+.slide-cap{padding:14px 20px;background:var(--navy);display:flex;flex-direction:column;gap:2px}
+.slide-cap b{font-family:Raleway,sans-serif;font-weight:800;font-size:17px}
+.slide-cap span{font-size:14px;color:var(--green-light);font-weight:600}
+.slider-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px}
+.arrow{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:#fff;cursor:pointer}
+.arrow:hover{background:rgba(255,255,255,.1)}
+.dots{display:flex;gap:2px}
+.dot{display:inline-flex;align-items:center;justify-content:center;width:32px;height:44px;border:0;background:transparent;cursor:pointer;padding:0}
+.dot span{display:block;width:8px;height:8px;border-radius:999px;background:rgba(255,255,255,.45);transition:width .2s}
+.dot[aria-current="true"] span{width:22px;background:var(--green)}
+
+/* Cards */
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;margin-top:36px}
+.path{background:#fff;border-radius:18px;padding:32px;display:flex;flex-direction:column;gap:14px;border:1px solid #E1E9D6}
+.icon{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:14px;background:var(--navy);color:var(--green)}
+.path h3{font-size:24px;margin-top:4px}
+.path p{color:var(--body)}
+.path ul{list-style:none;margin:4px 0 8px;padding:0;display:flex;flex-direction:column;gap:4px}
+.path li a{display:inline-flex;align-items:center;gap:8px;min-height:36px;font-weight:600;color:var(--navy);text-decoration:none}
+.path li a:hover{color:var(--green-text)}
+.path .btn{margin-top:auto;min-height:48px;font-weight:600}
+
+.about{gap:56px}
+.about-copy{flex:1 1 420px;min-width:0}
+.about-copy p{color:var(--body);margin-bottom:16px}
+.services{flex:1 1 480px;min-width:0;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px;align-content:start}
+.service{padding:22px;border-radius:16px;background:var(--mist);border:1px solid var(--line)}
+.service i{display:block;width:10px;height:10px;border-radius:3px;background:var(--green);margin-bottom:14px}
+.service h3{font-size:19px;margin-bottom:6px}
+.service p{font-size:15px;color:var(--muted)}
+
+.why .wrap{display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between;padding-top:clamp(48px,6vw,80px);padding-bottom:clamp(48px,6vw,80px)}
+.why h2{color:#fff;font-size:clamp(26px,3vw,36px);line-height:1.2;margin-bottom:14px}
+.why a.link{color:var(--green-light);font-weight:600}
+
+.programs{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.program{display:flex;flex-direction:column;gap:10px;padding:24px;border-radius:16px;background:#fff;border:1px solid var(--line);color:var(--navy);text-decoration:none}
+.program:hover{border-color:var(--green);color:var(--navy)}
+.tag{align-self:flex-start;padding:4px 12px;border-radius:999px;background:#EAF4DC;color:#2F5310;font-size:13px;font-weight:700}
+.program b{font-family:Raleway,sans-serif;font-weight:800;font-size:19px;line-height:1.3}
+.program small{font-size:15px;color:var(--muted)}
+.program em{margin-top:auto;padding-top:8px;font-style:normal;font-weight:700;color:var(--green-text);font-size:15px}
+
+.awards{border-radius:24px;background:var(--navy-dark);color:#fff;padding:clamp(32px,5vw,56px);display:flex;flex-wrap:wrap;gap:40px;align-items:center}
+.awards h2{color:#fff}
+.awards p.sub{color:#C9D3E3;margin:14px 0 28px}
+.galleries{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:12px}
+.gallery{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding:0 22px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff;text-decoration:none}
+.gallery:hover{background:rgba(255,255,255,.14);color:#fff}
+.gallery b{font-family:Raleway,sans-serif;font-size:22px;display:block;line-height:1.3}
+.gallery small{font-size:14px;color:#C9D3E3}
+
+.sponsor{flex:1 1 340px;min-width:0;background:#fff;border-radius:18px;padding:28px;border:1px solid #E1E9D6;display:flex;flex-direction:column;gap:14px}
+.sponsor-label{font-size:14px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.logo-slot{height:88px;border-radius:12px;border:2px dashed #C6D3B4;display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:600;font-size:15px}
+
+.cta{max-width:900px;text-align:center}
+.cta h2{font-size:clamp(30px,4vw,44px);line-height:1.15;margin-bottom:14px}
+.cta p{color:var(--body);max-width:600px;margin:0 auto 32px}
+.cta .btns{justify-content:center}
+
+footer{background:var(--navy-dark);color:#C9D3E3;font-size:15px}
+footer .wrap{padding-top:64px;padding-bottom:32px}
+.foot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:40px}
+.foot-col{display:flex;flex-direction:column;gap:10px}
+.foot-col strong{font-family:Raleway,sans-serif;color:#fff;font-size:16px}
+.foot-col a{color:#C9D3E3;text-decoration:none} .foot-col a:hover{color:#fff}
+.foot-brand{font-family:Raleway,sans-serif;font-weight:800;font-size:20px;color:#fff}
+.social{display:flex;gap:10px}
+.social a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:10px;background:rgba(255,255,255,.08);color:#fff}
+details{margin-top:48px;padding:18px 20px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12)}
+summary{cursor:pointer;font-weight:700;color:#fff}
+details p{margin-top:12px;font-size:14px;line-height:1.7}
+details a{color:var(--green-light)}
+.foot-bottom{margin-top:32px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;font-size:14px}
+.foot-bottom div{display:flex;flex-wrap:wrap;gap:20px}
+.foot-bottom a{color:#C9D3E3;text-decoration:none} .foot-bottom a:hover{color:#fff}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+</style>
+</head>
+<body>
+
+<div class="preview">Design preview — not the official GET website. Visit <a href="https://www.getenergyjobs.org/" style="color:#5A4300">getenergyjobs.org</a> for the live site.</div>
+
+<div class="announce">
+  <div class="wrap">
+    <span>GET Awards of Excellence 2026</span>
+    <a href="https://www.getdecarb.org/first-get-awards-and-recognition">Reserve your seats today →</a>
+  </div>
+</div>
+
+<header>
+  <div class="wrap head">
+    <a class="logo" href="https://www.getenergyjobs.org/" aria-label="Global Energy Transition home">
+      <span class="logo-badge">GET</span>
+      <span class="logo-text"><b>Global Energy</b><span>Transition</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="https://www.getenergyjobs.org/who-we-are">Who We Are</a>
+      <a href="https://www.getenergyjobs.org/services-for-job-seekers">Job Seekers</a>
+      <a href="https://www.getenergyjobs.org/services-for-corporations">Employers</a>
+      <a href="https://www.getenergyjobs.org/get-jobs">Jobs</a>
+      <a href="https://www.getenergyjobs.org/course-catalog">Learning</a>
+      <a href="https://www.getenergyjobs.org/news">News</a>
+    </nav>
+    <div class="head-actions">
+      <a class="login" href="https://www.getenergyjobs.org/login">Log in</a>
+      <a class="btn btn-navy" href="https://www.getenergyjobs.org/donation-page">Donate</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="https://www.getenergyjobs.org/who-we-are">Who We Are</a>
+    <a href="https://www.getenergyjobs.org/services-for-job-seekers">Job Seekers</a>
+    <a href="https://www.getenergyjobs.org/services-for-corporations">Employers</a>
+    <a href="https://www.getenergyjobs.org/get-jobs">Jobs</a>
+    <a href="https://www.getenergyjobs.org/course-catalog">Learning</a>
+    <a href="https://www.getenergyjobs.org/news">News</a>
+    <a href="https://www.getenergyjobs.org/login">Log in</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero">
+  <svg class="hero-rings" aria-hidden="true" viewBox="0 0 600 600" fill="none" stroke="#8BC244" stroke-width="1.5"><circle cx="300" cy="300" r="120"/><circle cx="300" cy="300" r="180"/><circle cx="300" cy="300" r="240"/><circle cx="300" cy="300" r="300"/></svg>
+  <div class="wrap row hero-inner">
+    <div class="hero-copy">
+      <p class="pill">Non-profit · Run by volunteer executives</p>
+      <h1>Changing lives during the energy transition.</h1>
+      <p class="hero-sub">We help displaced energy workers, professionals, and entrepreneurs move into new jobs and businesses, including in the new low-carbon economy.</p>
+      <div class="btns">
+        <a class="btn btn-lg btn-green" href="https://www.getenergyjobs.org/services-for-job-seekers">I'm looking for work</a>
+        <a class="btn btn-lg btn-ghost-light" href="https://www.getenergyjobs.org/contact-us">Join the cause</a>
+      </div>
+    </div>
+    <div class="hero-side">
+      <figure class="quote">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#3F6B14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h4v4c0 3-2 5-4 6M15 7h4v4c0 3-2 5-4 6"/></svg>
+        <blockquote>In response to growing energy demand, we advocate for the continued expansion of clean energy sources and the modernization of infrastructure to ensure reliable and affordable energy for our state and our nation.</blockquote>
+        <figcaption><strong style="color:#012250">Sonia Clayton</strong><br><span>Chairman, Global Energy Transition</span></figcaption>
+      </figure>
+
+      <section class="slider" aria-label="GET highlights" aria-roledescription="carousel" id="slider">
+        <a class="slide active" href="https://www.getenergyjobs.org/awards-and-recognition">
+          <div class="slide-img"><img src="images/awards-2026.jpg" alt="GET Awards of Excellence 2026 invitation featuring speakers Jim McIngvale, W. Jeff Williams, Sonia Clayton, and Jacob Rascon"></div>
+          <div class="slide-cap"><b>GET Awards of Excellence 2026</b><span>See awards and recognition →</span></div>
+        </a>
+        <a class="slide" href="https://www.getenergyjobs.org/who-we-are">
+          <div class="slide-img"><img src="images/sonia-award.jpg" alt="Sonia Clayton named winner at the Global Sustainability Awards 2026"></div>
+          <div class="slide-cap"><b>Sonia Clayton wins a 2026 Global Sustainability Award</b><span>Meet our leadership →</span></div>
+        </a>
+        <a class="slide" href="https://www.getenergyjobs.org/get-awards-photobook-2025">
+          <div class="slide-img dark"><img src="images/awards-2025.jpg" alt="GET Awards of Excellence 2025 invitation, November 21, 2025"></div>
+          <div class="slide-cap"><b>GET Awards of Excellence 2025</b><span>View the photo gallery →</span></div>
+        </a>
+        <a class="slide" href="https://www.getenergyjobs.org/who-we-are">
+          <div class="slide-img"><img src="images/people-of-get.jpg" alt="We the people of GET: collage of GET members at meetings"></div>
+          <div class="slide-cap"><b>We the people of GET</b><span>See who we are →</span></div>
+        </a>
+        <div class="slider-controls">
+          <button class="arrow" type="button" id="prev" aria-label="Previous slide"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <div class="dots" id="dots"></div>
+          <button class="arrow" type="button" id="next" aria-label="Next slide"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
+      </section>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:var(--mint)">
+  <div class="wrap">
+    <h2 class="h2" style="margin-bottom:8px">How can we help you?</h2>
+    <p class="lead">Choose your path to find the right services, resources, and people.</p>
+    <div class="paths">
+      <article class="path">
+        <span class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span>
+        <h3>Job seekers</h3>
+        <p>Find coaching, training, and job openings to start the next chapter of your career.</p>
+        <ul>
+          <li><a href="https://www.getenergyjobs.org/job-seeker-resources">→ Job seeker resources</a></li>
+          <li><a href="https://www.getenergyjobs.org/course-catalog">→ Course catalog</a></li>
+          <li><a href="https://vip-global.com/getdecarb/GET_Scholarship_Application_2026.pdf">→ Apply for a GET Grant</a></li>
+        </ul>
+        <a class="btn btn-navy" href="https://www.getenergyjobs.org/services-for-job-seekers">Get support</a>
+      </article>
+      <article class="path">
+        <span class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 10h1M14 10h1M9 14h1M14 14h1M10 21v-3h4v3"/></svg></span>
+        <h3>Employers</h3>
+        <p>Hire skilled, experienced energy talent and partner with us on workforce programs.</p>
+        <ul>
+          <li><a href="https://www.getenergyjobs.org/view-job-seekers">→ View job seekers</a></li>
+          <li><a href="https://www.getenergyjobs.org/get-benefits">→ Partner benefits</a></li>
+          <li><a href="https://www.getenergyjobs.org/stem-compliance">→ STEM compliance</a></li>
+        </ul>
+        <a class="btn btn-navy" href="https://www.getenergyjobs.org/services-for-corporations">Services for employers</a>
+      </article>
+      <article class="path">
+        <span class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></span>
+        <h3>Volunteers and donors</h3>
+        <p>Share your expertise as a mentor or ambassador, or fund programs that change lives.</p>
+        <ul>
+          <li><a href="https://www.getenergyjobs.org/ambassadors">→ Become an ambassador</a></li>
+          <li><a href="https://www.getenergyjobs.org/board-of-directors">→ Our boards</a></li>
+          <li><a href="https://www.getenergyjobs.org/donation-page">→ Make a donation</a></li>
+        </ul>
+        <a class="btn btn-navy" href="https://www.getenergyjobs.org/contact-us">Join the cause</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap row about">
+    <div class="about-copy">
+      <p class="eyebrow">Who we are</p>
+      <h2 class="h2" style="margin-bottom:20px">A network of executives who volunteer to help people.</h2>
+      <p>Global Energy Transition (GET) is a growing non-profit of experienced executives and professionals. We help workers who have lost jobs in the energy sector.</p>
+      <p style="margin-bottom:28px">We bring together schools, government, industry leaders, and innovators. Together we create opportunities for people and businesses in existing and emerging fields, including the carbon-neutral economy.</p>
+      <a class="btn btn-ghost-navy" href="https://www.getenergyjobs.org/who-we-are">Meet our leadership</a>
+    </div>
+    <div class="grid services">
+      <div class="service"><i></i><h3>Education</h3><p>Upskilling and reskilling for new roles.</p></div>
+      <div class="service"><i></i><h3>Coaching</h3><p>One-on-one guidance from experienced executives.</p></div>
+      <div class="service"><i></i><h3>Networking</h3><p>Connections to employers, leaders, and peers.</p></div>
+      <div class="service"><i></i><h3>Consulting</h3><p>Support for businesses and entrepreneurs.</p></div>
+      <div class="service"><i></i><h3>Economic development</h3><p>Partnerships that grow jobs in our communities.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="why on-dark" style="background:var(--navy);color:#fff">
+  <div class="wrap">
+    <div style="flex:1 1 560px;min-width:0">
+      <p class="eyebrow">Why GET</p>
+      <h2>Oil and gas companies around the world cut jobs in 2024 and 2025. We help those workers land their next role.</h2>
+      <a class="link" href="https://www.reuters.com/business/energy/global-oil-gas-company-layoffs-2024-2025-2025-09-30/">Read the Reuters report on industry layoffs</a>
+    </div>
+    <a class="btn btn-lg btn-green" href="https://www.getenergyjobs.org/get-jobs">Browse GET jobs</a>
+  </div>
+</section>
+
+<section class="section" style="background:var(--mist)">
+  <div class="wrap">
+    <div class="row" style="gap:16px 32px;align-items:flex-end;justify-content:space-between;margin-bottom:36px">
+      <div style="flex:1 1 520px;min-width:0">
+        <p class="eyebrow">Learn and grow</p>
+        <h2 class="h2">Build new skills for what's next</h2>
+      </div>
+      <a class="btn btn-navy" style="font-weight:600" href="https://login.toptalentlms.com/">Enter the GET Learning Center</a>
+    </div>
+    <div class="grid programs">
+      <a class="program" href="https://www.worldcampus.psu.edu/degrees-and-certificates/penn-state-online-ai-strategy-leadership-and-business-impact-graduate-certificate"><span class="tag">Graduate certificate</span><b>AI Strategy, Leadership, and Business Impact</b><small>Penn State World Campus</small><em>Apply now →</em></a>
+      <a class="program" href="https://www.worldcampus.psu.edu/degrees-and-certificates/penn-state-online-nuclear-engineering-nuclear-security-masters-degree"><span class="tag">Master's degree</span><b>Nuclear Engineering: Nuclear Security</b><small>Penn State World Campus</small><em>Apply now →</em></a>
+      <a class="program" href="https://www.worldcampus.psu.edu/degrees-and-certificates/penn-state-online-computer-science-masters-degree"><span class="tag">Master's degree</span><b>Computer Science</b><small>Penn State World Campus</small><em>Apply now →</em></a>
+      <a class="program" href="https://www.worldcampus.psu.edu/webinars/partnering-with-ai"><span class="tag">Free webinar</span><b>Partnering with AI</b><small>Penn State World Campus</small><em>Watch now →</em></a>
+      <a class="program" href="https://www.worldcampus.psu.edu/webinars/project-management-and-change-management"><span class="tag">Free webinar</span><b>Project Management and Change Management</b><small>Penn State World Campus</small><em>Watch now →</em></a>
+    </div>
+    <p style="margin-top:24px;font-size:15px;color:var(--muted)">Also see our <a href="https://www.getenergyjobs.org/course-catalog">course catalog</a>, <a href="https://www.getenergyjobs.org/webinars">GET webinars</a>, and <a href="https://vip-global.com/getdecarb/GET_Scholarship_Application_2026.pdf">GET Grants</a>.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="awards on-dark">
+      <div style="flex:1 1 420px;min-width:0">
+        <p class="eyebrow">GET Awards of Excellence</p>
+        <h2 class="h2">Celebrating the people powering the transition</h2>
+        <p class="sub">Join us for the 2026 ceremony, and look back at past years' winners and highlights.</p>
+        <div class="btns">
+          <a class="btn btn-green" href="https://www.getdecarb.org/first-get-awards-and-recognition">Reserve your seats</a>
+          <a class="btn btn-ghost-light" href="https://www.getenergyjobs.org/videos-and-testimonials">Videos and testimonials</a>
+        </div>
+      </div>
+      <div class="galleries">
+        <a class="gallery" href="https://www.getenergyjobs.org/get-awards-photobook-2025"><span><b>2025</b><small>Photo gallery</small></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8BC244" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="gallery" href="https://www.getenergyjobs.org/get-awards-photobook-2024"><span><b>2024</b><small>Photo gallery</small></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8BC244" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="gallery" href="https://www.getenergyjobs.org/get-awards-photobook"><span><b>2023</b><small>Photo gallery</small></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8BC244" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:var(--mint)">
+  <div class="wrap row" style="gap:40px;align-items:center">
+    <div style="flex:1 1 520px;min-width:0">
+      <p class="eyebrow">Our partners</p>
+      <h2 class="h2" style="margin-bottom:16px">Solving a global challenge together</h2>
+      <p style="color:var(--body)">We work with oil and gas operators, energy and utility companies, technology partners, governments, universities, and other non-profits. Our partners give more than money: their time, expertise, mentoring, and new ideas help build strong communities and careers.</p>
+    </div>
+    <div class="sponsor">
+      <span class="sponsor-label">This website is sponsored by</span>
+      <div class="logo-slot">[Entergy sponsor logo]</div>
+      <a href="https://www.getenergyjobs.org/contact-us" style="font-weight:700">Become a partner →</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap cta">
+    <h2>Invest in people. Invest in a greener tomorrow.</h2>
+    <p>Volunteer your expertise, mentor a job seeker, or support our programs with a donation.</p>
+    <div class="btns">
+      <a class="btn btn-lg btn-navy" href="https://www.getenergyjobs.org/contact-us">Join the cause</a>
+      <a class="btn btn-lg btn-green" href="https://www.getenergyjobs.org/donation-page">Donate</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-col" style="gap:14px">
+        <span class="foot-brand">Global Energy Transition</span>
+        <span>A non-profit network of volunteer executives helping energy workers move forward.</span>
+        <div class="social">
+          <a href="https://www.linkedin.com/company/82100708" aria-label="GET on LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/></svg></a>
+          <a href="https://www.youtube.com/channel/UCP6nOKR7-mBBl7sAOn0YQ2A/videos" aria-label="GET on YouTube"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></svg></a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <strong>About</strong>
+        <a href="https://www.getenergyjobs.org/who-we-are">Who we are</a>
+        <a href="https://www.getenergyjobs.org/leadership-team">Executive committee</a>
+        <a href="https://www.getenergyjobs.org/board-of-directors">Board of directors</a>
+        <a href="https://www.getenergyjobs.org/board-of-advisors">Board of advisors</a>
+        <a href="https://www.getenergyjobs.org/ambassadors">Ambassadors</a>
+      </div>
+      <div class="foot-col">
+        <strong>Get help</strong>
+        <a href="https://www.getenergyjobs.org/services-for-job-seekers">Services for job seekers</a>
+        <a href="https://www.getenergyjobs.org/get-jobs">GET jobs</a>
+        <a href="https://www.getenergyjobs.org/get-oil-gas-jobs">Oil and gas jobs</a>
+        <a href="https://www.getenergyjobs.org/get-geologists-jobs">Geologist jobs</a>
+        <a href="https://jobs.climatedraft.org/jobs">Climate jobs</a>
+      </div>
+      <div class="foot-col">
+        <strong>News and events</strong>
+        <a href="https://www.getenergyjobs.org/news">News and publications</a>
+        <a href="https://www.getenergyjobs.org/webinars">Webinars</a>
+        <a href="https://www.getenergyjobs.org/awards-and-recognition">Awards</a>
+        <a href="https://www.getenergyjobs.org/contact-us">Contact us</a>
+        <a href="https://www.getenergyjobs.org/login">Log in</a>
+      </div>
+    </div>
+    <details>
+      <summary>Code of Conduct</summary>
+      <p>GET will not tolerate harassment of any kind at its events, in person or online. This includes inappropriate contact, unwelcome sexual attention, intimidation, disruption, or abuse based on religion, race, ethnicity, gender, sexual orientation, disability, appearance, body size, or age. People who violate this code may be removed without a refund and barred from future events. To report a violation, email the GET Board of Directors at <a href="mailto:directors@getdecarb.org">directors@getdecarb.org</a>. By attending, working at, vending at, or sponsoring a GET event, you agree to this policy.</p>
+    </details>
+    <div class="foot-bottom">
+      <span>© 2026 Global Energy Transition (GET)</span>
+      <div>
+        <a href="https://www.getenergyjobs.org/conflict-of-interest-policy">Conflict of Interest Policy</a>
+        <a href="https://cdn.prod.website-files.com/64a9fb3e8910ea6974648b42/64a9fb3e8910ea6974648bb8_VideoPhoto%20Authorization%20and%20Release%20FINAL%20(1).pdf">Terms of Use</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Mobile menu
+  var btn = document.getElementById('menuBtn');
+  var nav = document.getElementById('mobileNav');
+  btn.addEventListener('click', function () {
+    var open = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+
+  // Slider
+  var slides = document.querySelectorAll('#slider .slide');
+  var dotsBox = document.getElementById('dots');
+  var current = 0, timer = null, DELAY = 5000;
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  slides.forEach(function (s, i) {
+    var d = document.createElement('button');
+    d.type = 'button';
+    d.className = 'dot';
+    d.setAttribute('aria-label', 'Show slide ' + (i + 1) + ': ' + s.querySelector('b').textContent);
+    d.innerHTML = '<span></span>';
+    d.addEventListener('click', function () { show(i); restart(); });
+    dotsBox.appendChild(d);
+  });
+  var dots = dotsBox.querySelectorAll('.dot');
+
+  function show(i) {
+    current = (i + slides.length) % slides.length;
+    slides.forEach(function (s, j) { s.classList.toggle('active', j === current); });
+    dots.forEach(function (d, j) { d.setAttribute('aria-current', j === current ? 'true' : 'false'); });
+  }
+  function restart() {
+    clearInterval(timer);
+    if (!reduceMotion) timer = setInterval(function () { show(current + 1); }, DELAY);
+  }
+  document.getElementById('prev').addEventListener('click', function () { show(current - 1); restart(); });
+  document.getElementById('next').addEventListener('click', function () { show(current + 1); restart(); });
+
+  // Pause while someone hovers over or tabs into the slider
+  var slider = document.getElementById('slider');
+  slider.addEventListener('mouseenter', function () { clearInterval(timer); });
+  slider.addEventListener('mouseleave', restart);
+  slider.addEventListener('focusin', function () { clearInterval(timer); });
+  slider.addEventListener('focusout', restart);
+
+  show(0);
+  restart();
+})();
+</script>
+</body>
+</html>
