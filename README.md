@@ -2,12 +2,15 @@
 
 A redesign concept for the Global Energy Transition (GET) homepage, [getenergyjobs.org](https://www.getenergyjobs.org/).
 
-This is a **design preview for feedback only**. It is not the official GET website, and its links go to the live site.
+This is a **practice site and design preview for feedback only**. It is not the official GET website, and its links go to the live site.
 
 ## What's here
 
-- `index.html`: the whole page (layout, styles, and the menu and slider scripts)
-- `images/`: photos used in the slider
+- `index.html`: the homepage (layout, styles, and the menu and slider scripts)
+- `job-seekers.html`: overview of the six-step job seeker journey
+- `step-1-join.html` to `step-6-launch.html`: one page per journey step, linked with Previous/Next buttons and a step tracker
+- `css/site.css`: shared styles for the journey pages
+- `images/`: the GET logo (`get-logo.png`, used with permission) and photos used in the slider
 
 ## Goals of the redesign
 
